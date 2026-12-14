@@ -1,0 +1,447 @@
+:root {
+    --pearl: #F6F2EF;
+    /*Coloquei os dois traços porque é a regra do CSS para criar uma variável de cor, assim consigo reutilizar a mesma cor do meu projeto em vários lugares. */
+    --soft-ocean: #7296A4;
+    --sky-blue: #9EBECB;
+    --ice-light: #CDDEE5;
+    --midnight: #363E4F;
+    --midnight-escuro: #242A36;
+    --branco: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--pearl);
+    color: var(--midnight);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Syne', sans-serif;
+}
+
+.cabecalho {
+    position: sticky;
+    /* Faz o cabeçalho acompanhar a rolagem e ficar preso bem no topo */
+    top: 0;
+    z-index: 100;
+    /* Garante que o menu fique por cima das outras seções e imagens quando rolar a página. */
+    background-color: var(--midnight);
+    color: var(--pearl);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 4px solid var(--sky-blue);
+}
+
+.titulo-site h1 {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--ice-light);
+    text-transform: uppercase;
+}
+
+.titulo-site p {
+    font-size: 17px;
+    color: var(--sky-blue);
+    font-style: italic;
+}
+
+.menu {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.menu .link {
+    text-decoration: none;
+    color: var(--ice-light);
+    font-weight: bold;
+    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--sky-blue);
+    transition: 0.3s;
+}
+
+.menu .link:hover,
+.menu .link.ativo {
+    background-color: var(--sky-blue);
+    color: var(--midnight);
+    border-color: var(--sky-blue);
+}
+
+.principal {
+    max-width: 1080px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.caixa {
+    background-color: white;
+    border: 2px solid #F6F2EF;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.caixa h2 {
+    font-size: 28px;
+    color: var(--midnight);
+    margin-bottom: 20px;
+}
+
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: #CDDEE5;
+    color: #242A36;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.capa-inicial {
+    width: 130px;
+    height: 130px;
+    background-color: #F6F2EF;
+    color: var(--midnight);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    border: 3px solid #F6F2EF;
+}
+
+.banner h2 {
+    font-size: 32px;
+    color: #363E4F;
+    margin-bottom: 6px;
+}
+
+.banner p {
+    color: #363E4F;
+    font-size: 16px;
+}
+
+.botao {
+    display: inline-block;
+    /* Como o botão é um link (<a>), ele vem por padrão como texto corrido e não aceita direito margens e espaçamentos por dentro. O inline-block faz ele ficar na linha, mas funcionar como uma caixinha, permitindo eu ajustar melhor o tamanho e os espaços. */
+    margin-top: 16px;
+    background-color: #F6F2EF;
+    color: #7296A4;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: bold;
+    padding: 10px 22px;
+    border-radius: 20px;
+}
+
+.botao:hover {
+    background-color: var(--pearl);
+}
+
+#musicas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.musica {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 18px;
+    background-color: var(--pearl);
+    border: 1px solid #F6F2EF;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.musica .numero {
+    font-family: 'Syne', sans-serif;
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--soft-ocean);
+    min-width: 28px;
+}
+
+.musica img {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid var(--soft-ocean);
+}
+
+.musica img:hover {
+    transform: scale(1.05);
+}
+
+.musica .informacao {
+    flex: 1;
+}
+
+.musica .informacao h3 {
+    font-size: 18px;
+    color: var(--midnight);
+}
+
+.musica .informacao p {
+    font-size: 16px;
+    color: var(--soft-ocean);
+    font-weight: bold;
+}
+
+.musica .estilo {
+    background-color: #CDDEE5;
+    color: #363E4F;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 15px;
+}
+
+.musica .tempo {
+    font-weight: bold;
+    color: var(--midnight);
+    font-size: 15px;
+}
+
+.apresentacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.texto-apresentacao {
+    flex: 1;
+}
+
+.texto-apresentacao h2 {
+    font-size: 28px;
+    color: var(--midnight);
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--sky-blue);
+    padding-bottom: 6px;
+}
+
+.texto-apresentacao p {
+    font-size: 23px;
+    color: var(--midnight);
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+.foto-personagem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto-personagem img {
+    width: 230px;
+    height: auto;
+    border-radius: 16px;
+    object-fit: contain;
+}
+
+@media (max-width: 720px) {
+    .apresentacao {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .foto-personagem img {
+        width: 180px;
+    }
+}
+
+.centro {
+    background-color: #F6F2EF;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    border-left: 6px solid #9EBECB;
+}
+
+.centro h2 {
+    font-size: 28px;
+    color: var(--midnight);
+    margin-bottom: 8px;
+}
+
+.centro p {
+    color: var(--midnight);
+    font-size: 16px;
+}
+
+#intercambio h3 {
+    font-size: 25px;
+    color: var(--soft-ocean);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.destinos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.cidade {
+    flex: 1 1 260px;
+    background-color: var(--pearl);
+    border: 2px solid var(--ice-light);
+    border-radius: 16px;
+    overflow: hidden;
+    /* Controla o que acontece quando o conteúdo de um elemento é maior do que o espaço da caixa dele */
+    transition: 0.25s;
+}
+
+.cidade:hover {
+    border-color: var(--soft-ocean);
+}
+
+.cidade img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.cidade:hover img {
+    transform: scale(1.05);
+    /* Muda o visual ou a posição de um elemento sem mexer no espaço que ele ocupa no layout */
+}
+
+.texto-cidade {
+    padding: 20px;
+}
+
+.texto-cidade .pais {
+    display: inline-block;
+    background-color: #CDDEE5;
+    color: #363E4F;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.texto-cidade h4 {
+    font-size: 20px;
+    color: var(--midnight);
+    margin-bottom: 8px;
+}
+
+.texto-cidade p {
+    font-size: 16px;
+    color: var(--midnight);
+    margin-bottom: 4px;
+}
+
+.imagens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.imagens img {
+    flex: 1 1 210px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid var(--ice-light);
+    transition: 0.3s;
+}
+
+.imagens img:hover {
+    transform: scale(1.05);
+    border-color: var(--soft-ocean);
+}
+
+#trajetoria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#trajetoria h2 {
+    width: 100%;
+}
+
+.reflecao {
+    flex: 1 1 250px;
+    background-color: var(--pearl);
+    border: 2px solid var(--sky-blue);
+    border-top: 6px solid var(--midnight);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.reflecao h4 {
+    font-size: 20px;
+    color: var(--midnight);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    /* Serve para deixar todas as letras daquele título em maiúsculo automaticamente pelo CSS */
+}
+
+.reflecao p {
+    color: var(--midnight);
+    font-size: 19px;
+}
+
+.rodape {
+    width: 100%;
+    background-color: var(--ice-light);
+    color: var(--midnight);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 2px solid var(--sky-blue);
+    font-size: 20px;
+}
+
+.rodape p {
+    margin-bottom: 4px;
+}
+
+@media (max-width: 720px) {
+    .banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .musica {
+        flex-wrap: wrap;
+    }
+
+    .musica .estilo {
+        font-size: 12px;
+    }
+}
